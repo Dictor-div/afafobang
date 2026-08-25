@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% block title %}{{ site.site_name }} | {{ site.hero_roles }}{% endblock %}
+{% block content %}
+
+<!-- ===== ANIMATED HERO ===== -->
+<section class="hero">
+  <div class="hero-particles">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <p class="animate-fade-up hero-kicker"><span></span>{{ site.tagline }}</p>
+      <h1 class="animate-fade-up delay-1">{{ site.hero_title.split(' ')[0] }} <b>{{ site.hero_title.split(' ')[-1] }}</b></h1>
+
+      <div class="animate-fade-up delay-2 hero-roles">
+        <i class="fa-angle-right fa-solid"></i>
+        <span id="typedText">Business &amp; IT Specialist</span><span class="cursor">|</span>
+      </div>
+
+      <p class="animate-fade-up delay-3 hero-lead">{{ site.hero_text }}</p>
+
+      <div class="animate-fade-up delay-4 hero-cta">
+        <a class="btn btn-gold btn-shine" href="{{ url_for('hire') }}"><i class="fa-solid fa-handshake"></i> Hire Me</a>
+        <a class="btn-outline btn" href="{{ url_for('about') }}"><i class="fa-solid fa-file-lines"></i> View My CV</a>
+      </div>
+
+      <div class="animate-fade-up delay-5 hero-stats">
+        <div><strong>3+</strong><span>Years Facilitating</span></div>
+        <div><strong>12+</strong><span>Certifications</span></div>
+        <div><strong>100+</strong><span>Youth Trained</span></div>
+      </div>
+    </div>
+
+    <div class="animate-fade-up delay-2 hero-media">
+      <div class="hero-frame">
+        <div class="ring ring-1"></div>
+        <div class="ring ring-2"></div>
+        <img src="{{ url_for('static', filename='images/hero.jpeg') }}" alt="Afaf Obang — professional portrait">
+      </div>
+    </div>
+  </div>
+
+  <a href="#summary" class="scroll-down" aria-label="Scroll down"><i class="fa-solid fa-chevron-down"></i></a>
+</section>
+
+<!-- ===== PROFESSIONAL SUMMARY ===== -->
+<section class="section" id="summary">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="kicker">Professional Summary</p>
+      <h2>Detail-Driven Professional, Community-Focused Impact</h2>
+    </div>
+    <p class="lead reveal">A dedicated, community-oriented professional with over three years of experience
+      delivering vocational training, digital skills and data-quality services — skilled in facilitating
+      participatory learning, mentoring youth, and supporting practical programs in multicultural environments.</p>
+
+    <div class="grid-4">
+      <div class="card reveal">
+        <div class="icon"><i class="fa-solid fa-vector-square"></i></div>
+        <h3>AI Data Annotation</h3>
+        <p>Certified video &amp; image annotator (boxes &amp; polygons) delivering accurate, consistent training data for AI systems.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon"><i class="fa-solid fa-solar-panel"></i></div>
+        <h3>Solar Energy Training</h3>
+        <p>Certified solar technician facilitating installation &amp; maintenance training for out-of-school youth.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon"><i class="fa-solid fa-palette"></i></div>
+        <h3>Graphic &amp; Web Design</h3>
+        <p>Creative eye for branding, layouts and responsive web content grounded in visual design principles.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon"><i class="fa-solid fa-hands-holding-circle"></i></div>
+        <h3>Community Empowerment</h3>
+        <p>Data-driven economic empowerment initiatives for youth, refugees and vulnerable populations.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHY WORK WITH ME ===== -->
+<section class="section section-dark">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="kicker">Why Work With Me</p>
+      <h2>Trusted Delivery Across Technology &amp; Community Programs</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card dark reveal">
+        <div class="icon"><i class="fa-solid fa-bullseye"></i></div>
+        <h3>Precision &amp; Consistency</h3>
+        <p>Known for attention to detail, meeting deadlines and following complex guidelines without compromise.</p>
+      </div>
+      <div class="card dark reveal">
+        <div class="icon"><i class="fa-solid fa-language"></i></div>
+        <h3>Multilingual Communication</h3>
+        <p>Fluent across Anuak, English, Arabic, Shilluk and Kiswahili — effective in multicultural teams.</p>
+      </div>
+      <div class="card dark reveal">
+        <div class="icon"><i class="fa-solid fa-seedling"></i></div>
+        <h3>Purpose-Led Work</h3>
+        <p>A passion for education, youth empowerment and humanitarian work that translates into real outcomes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA BAND ===== -->
+<section class="cta-band">
+  <div class="container">
+    <h2>Let's Create Impact Together</h2>
+    <p>Available for annotation projects, training facilitation, design and community development initiatives.</p>
+    <a class="btn btn-dark" href="{{ url_for('hire') }}"><i class="fa-solid fa-handshake"></i> Hire Me Today</a>
+    <a class="btn-outline-dark btn" href="{{ url_for('contact') }}">Contact Me</a>
+  </div>
+</section>
+{% endblock %}

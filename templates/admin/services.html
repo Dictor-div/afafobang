@@ -1,0 +1,30 @@
+{% extends "admin/base.html" %}
+{% block page_title %}Services{% endblock %}
+{% block head_title %}Manage Services{% endblock %}
+{% block content %}
+
+<div class="panel">
+  <div class="panel-head">
+    <h3>All Services ({{ services|length }})</h3>
+    <a class="btn btn-gold btn-sm" href="{{ url_for('admin_service_add') }}"><i class="fa-solid fa-plus"></i> Add Service</a>
+  </div>
+  <div class="table-wrap">
+    <table class="admin-table">
+      <tr><th>Icon</th><th>Title</th><th>Summary</th><th>Actions</th></tr>
+      {% for s in services %}
+      <tr>
+        <td><i class="{{ s.icon }}" style="color:var(--gold-dark);font-size:1.2rem"></i></td>
+        <td><b>{{ s.title }}</b></td>
+        <td>{{ s.summary[:70] }}...</td>
+        <td>
+          <a href="{{ url_for('admin_service_edit', service_id=s.id) }}"><button class="icon-btn"><i class="fa-solid fa-pen"></i></button></a>
+          <form class="inline" method="post" action="{{ url_for('admin_service_delete', service_id=s.id) }}" onsubmit="return confirm('Delete this service?');">
+            <button class="icon-btn danger"><i class="fa-solid fa-trash"></i></button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+</div>
+{% endblock %}

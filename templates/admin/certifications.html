@@ -1,0 +1,30 @@
+{% extends "admin/base.html" %}
+{% block page_title %}Certifications{% endblock %}
+{% block head_title %}Manage Certifications{% endblock %}
+{% block content %}
+
+<div class="panel">
+  <div class="panel-head">
+    <h3>All Certifications ({{ certifications|length }})</h3>
+    <a class="btn btn-gold btn-sm" href="{{ url_for('admin_cert_add') }}"><i class="fa-solid fa-plus"></i> Add Certification</a>
+  </div>
+  <div class="table-wrap">
+    <table class="admin-table">
+      <tr><th>Year</th><th>Title</th><th>Institution</th><th>Actions</th></tr>
+      {% for c in certifications %}
+      <tr>
+        <td><b>{{ c.year }}</b></td>
+        <td>{{ c.title }}</td>
+        <td>{{ c.institution }}</td>
+        <td>
+          <a href="{{ url_for('admin_cert_edit', cert_id=c.id) }}"><button class="icon-btn"><i class="fa-solid fa-pen"></i></button></a>
+          <form class="inline" method="post" action="{{ url_for('admin_cert_delete', cert_id=c.id) }}" onsubmit="return confirm('Delete this certification?');">
+            <button class="icon-btn danger"><i class="fa-solid fa-trash"></i></button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+</div>
+{% endblock %}

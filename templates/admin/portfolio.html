@@ -1,0 +1,44 @@
+{% extends "admin/base.html" %}
+{% block page_title %}Portfolio{% endblock %}
+{% block head_title %}Manage Portfolio{% endblock %}
+{% block content %}
+
+<div class="panel">
+  <div class="panel-head">
+    <h3>All Portfolio Items ({{ items|length }})</h3>
+    <a class="btn btn-gold btn-sm" href="{{ url_for('admin_portfolio_add') }}"><i class="fa-solid fa-plus"></i> Add Item</a>
+  </div>
+  <p class="hint" style="margin-bottom:1rem"><i class="fa-solid fa-circle-info"></i> Click any <b>title</b> to edit its content and upload/replace its image.</p>
+
+  <div class="table-wrap">
+    <table class="admin-table">
+      <tr><th>Image</th><th>Title (click to edit)</th><th>Category</th><th>Actions</th></tr>
+      {% for p in items %}
+      <tr>
+        <td class="thumb-cell">
+          {% if p.image_url %}
+          <img src="{{ url_for('static', filename='images/portfolio/' + p.image_url) }}" alt="{{ p.title }}" class="thumb">
+          {% else %}
+          <div class="thumb thumb-empty"><i class="fa-solid fa-image"></i></div>
+          {% endif %}
+        </td>
+        <td>
+          <a href="{{ url_for('admin_portfolio_edit', item_id=p.id) }}" class="editable-title">
+            <b>{{ p.title }}</b> <i class="fa-pen-to-square fa-solid"></i>
+          </a>
+        </td>
+        <td><span class="tag gold">{{ p.category }}</span></td>
+        <td>
+          <a href="{{ url_for('admin_portfolio_edit', item_id=p.id) }}"><button class="icon-btn" title="Edit & upload image"><i class="fa-solid fa-pen"></i></button></a>
+          <form class="inline" method="post" action="{{ url_for('admin_portfolio_delete', item_id=p.id) }}" onsubmit="return confirm('Delete this item and its image?');">
+            <button class="icon-btn danger" title="Delete"><i class="fa-solid fa-trash"></i></button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="4">No portfolio items yet. Click <b>Add Item</b> to create one and upload its image.</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+</div>
+{% endblock %}

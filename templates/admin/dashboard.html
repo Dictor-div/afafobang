@@ -1,0 +1,37 @@
+{% extends "admin/base.html" %}
+{% block page_title %}Dashboard{% endblock %}
+{% block head_title %}Dashboard Overview{% endblock %}
+{% block content %}
+
+<div class="stat-grid">
+  <div class="stat-card"><i class="fa-solid fa-briefcase"></i><strong>{{ stats.services }}</strong><span>Services</span></div>
+  <div class="stat-card"><i class="fa-solid fa-images"></i><strong>{{ stats.portfolio }}</strong><span>Portfolio Items</span></div>
+  <div class="stat-card"><i class="fa-solid fa-award"></i><strong>{{ stats.certifications }}</strong><span>Certifications</span></div>
+  <div class="stat-card"><i class="fa-solid fa-envelope-open-text"></i><strong>{{ stats.messages }}</strong><span>Messages</span></div>
+  <div class="stat-card"><i class="fa-solid fa-envelope-circle-check"></i><strong>{{ stats.unread_messages }}</strong><span>Unread</span></div>
+  <div class="stat-card"><i class="fa-solid fa-users"></i><strong>{{ stats.users }}</strong><span>Users</span></div>
+</div>
+
+<div class="panel">
+  <div class="panel-head">
+    <h3>Recent Messages</h3>
+    <a class="btn btn-gold btn-sm" href="{{ url_for('admin_messages') }}">View All</a>
+  </div>
+  <div class="table-wrap">
+    <table class="admin-table">
+      <tr><th>From</th><th>Type</th><th>Subject</th><th>Date</th><th>Status</th></tr>
+      {% for m in recent_messages %}
+      <tr>
+        <td><b>{{ m.name }}</b><br><small>{{ m.email }}</small></td>
+        <td><span class="tag gold">{{ m.form_type }}</span></td>
+        <td>{{ m.subject or '—' }}</td>
+        <td>{{ m.created_at.strftime('%d %b %Y') }}</td>
+        <td>{% if m.is_read %}<span class="tag green">Read</span>{% else %}<span class="tag red">New</span>{% endif %}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5">No messages yet.</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+</div>
+{% endblock %}

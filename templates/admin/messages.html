@@ -1,0 +1,38 @@
+{% extends "admin/base.html" %}
+{% block page_title %}Messages{% endblock %}
+{% block head_title %}Inbox — Messages{% endblock %}
+{% block content %}
+
+<div class="panel">
+  <div class="panel-head">
+    <h3>All Messages</h3>
+    <div class="filter-links">
+      <a class="tag {{ 'gold' if filter_type == 'all' else '' }}" href="{{ url_for('admin_messages') }}">All</a>
+      <a class="tag {{ 'gold' if filter_type == 'contact' else '' }}" href="{{ url_for('admin_messages', type='contact') }}">Contact</a>
+      <a class="tag {{ 'gold' if filter_type == 'hire' else '' }}" href="{{ url_for('admin_messages', type='hire') }}">Hire Me</a>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table class="admin-table">
+      <tr><th>From</th><th>Type</th><th>Subject</th><th>Date</th><th>Status</th><th>Actions</th></tr>
+      {% for m in messages %}
+      <tr>
+        <td><b>{{ m.name }}</b><br><small>{{ m.email }}</small></td>
+        <td><span class="tag gold">{{ m.form_type }}</span></td>
+        <td>{{ m.subject or '—' }}</td>
+        <td>{{ m.created_at.strftime('%d %b %Y, %H:%M') }}</td>
+        <td>{% if m.is_read %}<span class="tag green">Read</span>{% else %}<span class="tag red">New</span>{% endif %}</td>
+        <td>
+          <a href="{{ url_for('admin_message_view', message_id=m.id) }}"><button class="icon-btn"><i class="fa-solid fa-eye"></i></button></a>
+          <form class="inline" method="post" action="{{ url_for('admin_message_delete', message_id=m.id) }}" onsubmit="return confirm('Delete this message?');">
+            <button class="icon-btn danger"><i class="fa-solid fa-trash"></i></button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="6">No messages found.</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+</div>
+{% endblock %}

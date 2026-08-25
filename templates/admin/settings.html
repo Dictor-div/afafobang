@@ -1,0 +1,54 @@
+{% extends "admin/base.html" %}
+{% block page_title %}Settings{% endblock %}
+{% block head_title %}Website Settings{% endblock %}
+{% block content %}
+
+<form method="post" enctype="multipart/form-data" class="panel admin-form">
+
+  <h3 style="font-family:var(--head);margin-bottom:1rem"><i class="fa-solid fa-crown" style="color:var(--gold)"></i> Branding / Logo</h3>
+  <div class="logo-preview">
+    <img src="{{ url_for('static', filename='images/' + settings.logo_filename) }}?v={{ settings.logo_version }}" alt="Current logo">
+    <div>
+      <b>Current Logo</b>
+      <p class="hint">This logo appears in the navbar, footer, admin panel and login page.</p>
+    </div>
+  </div>
+  <div class="field">
+    <label>Upload New Logo</label>
+    <input type="file" name="logo" accept="image/png,image/jpeg,image/svg+xml,image/webp,image/x-icon">
+    <p class="hint">Accepted: PNG, JPG, SVG, WEBP, ICO. The new logo replaces the old one everywhere instantly.</p>
+  </div>
+
+  <h3 style="font-family:var(--head);margin:1.4rem 0 1rem">General</h3>
+  <div class="field-row">
+    <div class="field"><label>Site Name</label><input name="site_name" value="{{ settings.site_name }}"></div>
+    <div class="field"><label>Tagline / Motto</label><input name="tagline" value="{{ settings.tagline }}"></div>
+  </div>
+  <div class="field"><label>Footer About Text</label><textarea name="footer_about" rows="3">{{ settings.footer_about }}</textarea></div>
+
+  <h3 style="font-family:var(--head);margin:1.4rem 0 1rem">Hero Section</h3>
+  <div class="field"><label>Hero Title (Name)</label><input name="hero_title" value="{{ settings.hero_title }}"></div>
+  <div class="field"><label>Hero Roles Line</label><input name="hero_roles" value="{{ settings.hero_roles }}"></div>
+  <div class="field"><label>Hero Intro Text</label><textarea name="hero_text" rows="3">{{ settings.hero_text }}</textarea></div>
+
+  <h3 style="font-family:var(--head);margin:1.4rem 0 1rem">Contact Information</h3>
+  <div class="field-row">
+    <div class="field"><label>Phone</label><input name="phone" value="{{ settings.phone }}"></div>
+    <div class="field"><label>Email</label><input name="email" value="{{ settings.email }}"></div>
+  </div>
+  <div class="field"><label>Location</label><input name="location" value="{{ settings.location }}"></div>
+
+  <h3 style="font-family:var(--head);margin:1.4rem 0 1rem">Social Media Links</h3>
+  <div class="field-row">
+    <div class="field"><label>Facebook URL</label><input name="facebook" value="{{ settings.facebook }}"></div>
+    <div class="field"><label>X / Twitter URL</label><input name="twitter" value="{{ settings.twitter }}"></div>
+  </div>
+  <div class="field-row">
+    <div class="field"><label>LinkedIn URL</label><input name="linkedin" value="{{ settings.linkedin }}"></div>
+    <div class="field"><label>Instagram URL</label><input name="instagram" value="{{ settings.instagram }}"></div>
+  </div>
+  <div class="field"><label>WhatsApp URL</label><input name="whatsapp" value="{{ settings.whatsapp }}"></div>
+
+  <button class="btn btn-gold"><i class="fa-solid fa-floppy-disk"></i> Save Settings</button>
+</form>
+{% endblock %}

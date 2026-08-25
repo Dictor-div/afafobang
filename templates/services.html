@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Services | {{ site.site_name }}{% endblock %}
+{% block content %}
+
+<section class="page-head">
+  <div class="container">
+    <p class="kicker">What I Offer</p>
+    <h1>My Services</h1>
+    <nav class="crumbs"><a href="{{ url_for('index') }}">Home</a> / <span>Services</span></nav>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <p class="kicker">Professional Services</p>
+      <h2>Technology, Training &amp; Creative Solutions</h2>
+    </div>
+    <div class="grid-3">
+      {% for s in services %}
+      <div class="card reveal">
+        <div class="icon"><i class="{{ s.icon }}"></i></div>
+        <h3>{{ s.title }}</h3>
+        <p class="card-summary">{{ s.summary }}</p>
+        <div class="rich">{{ s.description|safe }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="container">
+    <h2>Need a Custom Solution?</h2>
+    <p>Let's discuss how my skills can serve your project or organisation.</p>
+    <a class="btn btn-dark" href="{{ url_for('hire') }}"><i class="fa-solid fa-handshake"></i> Hire Me</a>
+  </div>
+</section>
+{% endblock %}

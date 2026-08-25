@@ -1,0 +1,27 @@
+{% extends "admin/base.html" %}
+{% block page_title %}Message{% endblock %}
+{% block head_title %}Message Details{% endblock %}
+{% block content %}
+
+<div class="panel admin-form">
+  <p style="margin-bottom:1rem">
+    <span class="tag gold">{{ message.form_type }}</span>
+    {% if message.is_read %}<span class="tag green">Read</span>{% endif %}
+    <small style="color:var(--muted);margin-left:.6rem">{{ message.created_at.strftime('%d %B %Y at %H:%M') }}</small>
+  </p>
+
+  <div class="field"><label>From</label><input value="{{ message.name }} <{{ message.email }}>" readonly></div>
+  <div class="field-row">
+    <div class="field"><label>Phone</label><input value="{{ message.phone or '—' }}" readonly></div>
+    <div class="field"><label>Organisation</label><input value="{{ message.organization or '—' }}" readonly></div>
+  </div>
+  <div class="field"><label>Subject</label><input value="{{ message.subject or '—' }}" readonly></div>
+  <div class="field"><label>Message</label><textarea rows="8" readonly>{{ message.body }}</textarea></div>
+
+  <a class="btn btn-gold" href="mailto:{{ message.email }}?subject=Re: {{ message.subject }}"><i class="fa-solid fa-reply"></i> Reply by Email</a>
+  <a class="btn-outline btn" style="color:var(--muted);border-color:var(--line)" href="{{ url_for('admin_messages') }}"><i class="fa-arrow-left fa-solid"></i> Back</a>
+  <form class="inline" method="post" action="{{ url_for('admin_message_delete', message_id=message.id) }}" onsubmit="return confirm('Delete this message?');">
+    <button class="btn" style="background:#fbeeec;color:#9c2f1f;border:1px solid #e4b6ae"><i class="fa-solid fa-trash"></i> Delete</button>
+  </form>
+</div>
+{% endblock %}

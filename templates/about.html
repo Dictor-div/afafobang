@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block title %}About Me | {{ site.site_name }}{% endblock %}
+{% block content %}
+
+<section class="page-head">
+  <div class="container">
+    <p class="kicker">My Story</p>
+    <h1>About Me</h1>
+    <nav class="crumbs"><a href="{{ url_for('index') }}">Home</a> / <span>About Me</span></nav>
+  </div>
+</section>
+
+<section class="section">
+  <div class="grid-2 container">
+
+    <!-- LEFT: photo + side cards -->
+    <div>
+      <div class="about-photo reveal">
+        <img src="{{ url_for('static', filename='images/profile.jpeg') }}" alt="Afaf Obang portrait">
+      </div>
+
+      <div class="side-card reveal">
+        <h4>Contact Details</h4>
+        <ul>
+          <li><span><i class="fa-solid fa-location-dot"></i>Location</span><b>{{ site.location }}</b></li>
+          <li><span><i class="fa-solid fa-phone"></i>Phone</span><b>{{ site.phone }}</b></li>
+          <li><span><i class="fa-solid fa-envelope"></i>Email</span><b>{{ site.email }}</b></li>
+        </ul>
+      </div>
+
+      <div class="side-card reveal">
+        <h4>Languages</h4>
+        <ul>
+          <li><span>Anuak</span><b>Native</b></li>
+          <li><span>English</span><b>Advanced</b></li>
+          <li><span>Arabic</span><b>Advanced</b></li>
+          <li><span>Shilluk</span><b>Advanced</b></li>
+          <li><span>Kiswahili</span><b>Medium</b></li>
+        </ul>
+      </div>
+
+      <div class="side-card reveal">
+        <h4>Hobbies</h4>
+        <div class="chips">
+          <li>Fellowship</li><li>Annotating</li><li>Designing</li>
+          <li>Research</li><li>Installation</li><li>Socializing</li>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: CV body -->
+    <div>
+      <p class="kicker">Curriculum Vitae</p>
+      <h2 class="cv-name">Afaf Ajak Obang</h2>
+      <p class="muted-text">Highly detail-oriented Video &amp; Image Annotator with advanced computer skills and a strong
+        background in graphic and web design. A dedicated, community-oriented facilitator with over three years of
+        experience delivering vocational and life-skills training to young people in refugee and host communities —
+        experienced in accurately labelling, tagging and classifying visual data to support AI and machine-learning systems.</p>
+
+      <h3 class="cv-heading"><i class="fa-solid fa-briefcase"></i> Work Experience</h3>
+      <ul class="timeline">
+        <li>
+          <span class="when">June 2023 – 2025</span>
+          <h4>Solar Vocational Training Facilitator — Okapi Green Energy</h4>
+          <ul>
+            <li>Planned and facilitated training on solar installation &amp; maintenance for out-of-school youth.</li>
+            <li>Delivered learner-centered practical and theoretical lessons; mentored trainees and monitored progress.</li>
+            <li>Guided students in designing and sizing solar systems; supervised field activities.</li>
+            <li>Mobilized community members and promoted teamwork, safety and problem-solving.</li>
+          </ul>
+        </li>
+        <li>
+          <span class="when">2024 – Present</span>
+          <h4>Video &amp; Image Annotator — Humans in the Loop</h4>
+          <ul>
+            <li>Labelled and annotated images and videos (boxes &amp; polygons) under strict quality guidelines.</li>
+            <li>Gained deep experience in data accuracy, consistency and AI training datasets.</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h3 class="cv-heading"><i class="fa-solid fa-star"></i> Core Skills</h3>
+      <div class="chips">
+        <li>Video &amp; Image Annotation (Boxes, Polygons)</li><li>Data Labelling &amp; Classification</li>
+        <li>High Attention to Detail</li><li>Following Complex Guidelines</li>
+        <li>Computer Literacy &amp; Digital Tools</li><li>Time Management &amp; Deadlines</li>
+        <li>Graphic Design</li><li>Web Design Fundamentals</li>
+        <li>Leadership</li><li>Teamwork</li><li>Communication</li><li>Community Mobilization</li>
+      </div>
+
+      <h3 class="cv-heading"><i class="fa-solid fa-award"></i> Education &amp; Certifications</h3>
+      <ul class="cert-list">
+        {% for c in certifications %}
+        <li><span class="yr">{{ c.year }}</span><span><b>{{ c.title }}</b><small>{{ c.institution }}</small></span></li>
+        {% endfor %}
+      </ul>
+
+      <h3 class="cv-heading"><i class="fa-solid fa-user-check"></i> References</h3>
+      <ul class="cert-list">
+        <li><span class="yr">1</span><span><b>Joseph Nangolol</b><small>Image Annotation Facilitator, Humans in the Loop · +254 745 932 625 · joseph.nangolol@humansintheloop.org</small></span></li>
+        <li><span class="yr">2</span><span><b>Samuel Ernest</b><small>Resilience Action International · +254 705 409 403</small></span></li>
+        <li><span class="yr">3</span><span><b>Pio Ongoro</b><small>Okapi Green Energy Facilitator · 0748 033 263</small></span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+{% endblock %}

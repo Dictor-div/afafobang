@@ -1,0 +1,27 @@
+{% extends "admin/base.html" %}
+{% block page_title %}{{ 'Edit' if user else 'Add' }} User{% endblock %}
+{% block head_title %}{{ 'Edit' if user else 'Add' }} User{% endblock %}
+{% block content %}
+
+<form method="post" class="panel admin-form">
+  <div class="field-row">
+    <div class="field"><label>Username *</label>
+      <input name="username" required value="{{ user.username if user else '' }}"></div>
+    <div class="field"><label>Email *</label>
+      <input type="email" name="email" required value="{{ user.email if user else '' }}"></div>
+  </div>
+
+  <div class="field"><label>Password {{ '(leave blank to keep current)' if user else '*' }}</label>
+    <input type="password" name="password" {{ '' if user else 'required' }}></div>
+
+  <div class="field">
+    <label style="display:flex;align-items:center;gap:.6rem">
+      <input type="checkbox" name="is_admin" style="width:auto" {{ 'checked' if user and user.is_admin else '' }}>
+      Administrator access (can manage dashboard, users & settings)
+    </label>
+  </div>
+
+  <button class="btn btn-gold"><i class="fa-solid fa-floppy-disk"></i> Save User</button>
+  <a class="btn-outline btn" style="color:var(--muted);border-color:var(--line)" href="{{ url_for('admin_users') }}">Cancel</a>
+</form>
+{% endblock %}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin | {% block page_title %}Dashboard{% endblock %}</title>
+  <link rel="icon" href="{{ url_for('static', filename='images/' + site.logo_filename) }}?v={{ site.logo_version }}">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="admin-body">
+{% set active = request.endpoint %}
+
+<div class="admin-wrap">
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="admin-sidebar">
+    <div class="admin-brand">
+      <img src="{{ url_for('static', filename='images/' + site.logo_filename) }}?v={{ site.logo_version }}" alt="logo">
+      <span>Admin Panel</span>
+    </div>
+    <nav>
+      <a class="{{ 'active' if active == 'admin_dashboard' }}" href="{{ url_for('admin_dashboard') }}"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+      <a class="{{ 'active' if 'service' in active }}" href="{{ url_for('admin_services') }}"><i class="fa-solid fa-briefcase"></i> Services</a>
+      <a class="{{ 'active' if 'portfolio' in active }}" href="{{ url_for('admin_portfolio') }}"><i class="fa-solid fa-images"></i> Portfolio</a>
+      <a class="{{ 'active' if 'cert' in active }}" href="{{ url_for('admin_certifications') }}"><i class="fa-solid fa-award"></i> Certifications</a>
+      <a class="{{ 'active' if 'message' in active }}" href="{{ url_for('admin_messages') }}"><i class="fa-solid fa-envelope-open-text"></i> Messages
+        {% if unread_messages %}<span class="badge">{{ unread_messages }}</span>{% endif %}</a>
+      <a class="{{ 'active' if 'user' in active }}" href="{{ url_for('admin_users') }}"><i class="fa-solid fa-users"></i> Users</a>
+      <a class="{{ 'active' if active == 'admin_settings' }}" href="{{ url_for('admin_settings') }}"><i class="fa-solid fa-gear"></i> Settings</a>
+      <a href="{{ url_for('index') }}"><i class="fa-solid fa-globe"></i> View Site</a>
+      <a class="logout" href="{{ url_for('admin_logout') }}"><i class="fa-right-from-bracket fa-solid"></i> Logout</a>
+    </nav>
+  </aside>
+
+  <!-- ===== MAIN ===== -->
+  <div class="admin-main">
+    <header class="admin-topbar">
+      <button id="sidebarToggle"><i class="fa-solid fa-bars"></i></button>
+      <h2>{% block head_title %}Dashboard{% endblock %}</h2>
+      <span class="admin-user"><i class="fa-solid fa-user-shield"></i> {{ current_user.username }}</span>
+    </header>
+
+    <main class="admin-content">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+        <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+
+<!-- CKEditor for rich text editing -->
+<script src="https://cdn.ckeditor.com/4.22.1/standard/ckeditor.js"></script>
+<script>
+window.addEventListener('load', function () {
+  if (window.CKEDITOR) {
+    document.querySelectorAll('textarea.ckeditor').forEach(function (textarea) {
+      CKEDITOR.replace(textarea, { height: 280 });
+    });
+  }
+});
+</script>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Hire Me | {{ site.site_name }}{% endblock %}
+{% block content %}
+
+<section class="page-head">
+  <div class="container">
+    <p class="kicker">Work With Me</p>
+    <h1>Hire Me</h1>
+    <nav class="crumbs"><a href="{{ url_for('index') }}">Home</a> / <span>Hire Me</span></nav>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <p class="kicker">Why Hire Afaf?</p>
+      <h2>A Reliable Partner for Technology &amp; Community Impact</h2>
+    </div>
+
+    <div class="grid-3" style="margin-bottom:3.5rem">
+      <div class="card reveal"><div class="icon"><i class="fa-solid fa-medal"></i></div><h3>Proven Track Record</h3><p>3+ years facilitating vocational training and delivering certified annotation, design and digital work.</p></div>
+      <div class="card reveal"><div class="icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div><h3>Detail &amp; Deadline Discipline</h3><p>Trained under strict quality guidelines — consistent, accurate and reliable on every deliverable.</p></div>
+      <div class="card reveal"><div class="icon"><i class="fa-solid fa-users"></i></div><h3>Inclusive &amp; Multicultural</h3><p>Effective in refugee and host communities, multilingual environments and diverse teams.</p></div>
+      <div class="card reveal"><div class="icon"><i class="fa-solid fa-laptop-code"></i></div><h3>Digital Fluency</h3><p>Advanced computer skills spanning annotation tools, design software and digital productivity platforms.</p></div>
+      <div class="card reveal"><div class="icon"><i class="fa-solid fa-chalkboard-user"></i></div><h3>Learner-Centred Facilitation</h3><p>Participatory, practical training approaches that improve comprehension and outcomes.</p></div>
+      <div class="card reveal"><div class="icon"><i class="fa-solid fa-heart"></i></div><h3>Purpose-Driven</h3><p>Guided by Faith, Purpose and Impact — committed to education, youth empowerment and humanitarian work.</p></div>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h2 class="cv-name">Hiring Process</h2>
+        <ul class="timeline">
+          <li><span class="when">Step 1</span><h4>Send an Inquiry</h4><p class="muted-text">Fill the form with your project or role details.</p></li>
+          <li><span class="when">Step 2</span><h4>Discussion</h4><p class="muted-text">We discuss scope, expectations and timelines.</p></li>
+          <li><span class="when">Step 3</span><h4>Plan &amp; Agree</h4><p class="muted-text">A clear work plan, deliverables and agreement.</p></li>
+          <li><span class="when">Step 4</span><h4>Delivery &amp; Impact</h4><p class="muted-text">Quality work delivered on time — with purpose.</p></li>
+        </ul>
+      </div>
+
+      <form method="post" class="form-card reveal">
+        <div class="field-row">
+          <div class="field"><label>Full Name *</label><input name="name" required placeholder="Your name"></div>
+          <div class="field"><label>Email *</label><input type="email" name="email" required placeholder="you@example.com"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>Phone</label><input name="phone" placeholder="+254..."></div>
+          <div class="field"><label>Organisation</label><input name="organization" placeholder="Company / NGO"></div>
+        </div>
+        <div class="field"><label>Service / Role Needed *</label>
+          <select name="subject" required>
+            <option value="">— Select —</option>
+            {% for s in services %}<option>{{ s.title }}</option>{% endfor %}
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field"><label>Project / Role Details *</label><textarea name="message" rows="6" required placeholder="Describe the opportunity, timeline and expectations..."></textarea></div>
+        <button class="btn btn-gold" type="submit"><i class="fa-solid fa-handshake"></i> Submit Hiring Inquiry</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

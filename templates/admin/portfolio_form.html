@@ -1,0 +1,40 @@
+{% extends "admin/base.html" %}
+{% block page_title %}{{ 'Edit' if item else 'Add' }} Portfolio{% endblock %}
+{% block head_title %}{{ 'Edit' if item else 'Add' }} Portfolio Item{% endblock %}
+{% block content %}
+
+<form method="post" enctype="multipart/form-data" class="panel admin-form">
+
+  <div class="field"><label>Project Title *</label>
+    <input name="title" required value="{{ item.title if item else '' }}"></div>
+
+  <div class="field"><label>Category</label>
+    <input name="category" value="{{ item.category if item else '' }}" placeholder="e.g. Graphic Design"></div>
+
+  <!-- CURRENT IMAGE PREVIEW (when editing) -->
+  {% if item and item.image_url %}
+  <div class="field">
+    <label>Current Image</label>
+    <div class="current-image-preview">
+      <img src="{{ url_for('static', filename='images/portfolio/' + item.image_url) }}" alt="Current image">
+      <label class="remove-check">
+        <input type="checkbox" name="remove_image"> Remove this image
+      </label>
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- IMAGE FILE UPLOAD -->
+  <div class="field">
+    <label><i class="fa-solid fa-cloud-arrow-up" style="color:var(--gold)"></i> {{ 'Replace Image' if item and item.image_url else 'Upload Image' }}</label>
+    <input type="file" name="image" accept="image/png,image/jpeg,image/webp,image/gif">
+    <p class="hint">Accepted: PNG, JPG, WEBP, GIF. The image appears on the public Portfolio page & in the admin table.</p>
+  </div>
+
+  <div class="field"><label>Description / Content (rich text)</label>
+    <textarea name="description" id="description" class="ckeditor">{{ item.description if item else '' }}</textarea></div>
+
+  <button class="btn btn-gold"><i class="fa-solid fa-floppy-disk"></i> Save Item</button>
+  <a class="btn-outline btn" style="color:var(--muted);border-color:var(--line)" href="{{ url_for('admin_portfolio') }}">Cancel</a>
+</form>
+{% endblock %}

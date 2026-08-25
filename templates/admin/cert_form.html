@@ -1,0 +1,23 @@
+{% extends "admin/base.html" %}
+{% block page_title %}{{ 'Edit' if certification else 'Add' }} Certification{% endblock %}
+{% block head_title %}{{ 'Edit' if certification else 'Add' }} Certification{% endblock %}
+{% block content %}
+
+<form method="post" class="panel admin-form">
+  <div class="field"><label>Certification / Education Title *</label>
+    <input name="title" required value="{{ certification.title if certification else '' }}"></div>
+
+  <div class="field-row">
+    <div class="field"><label>Institution</label>
+      <input name="institution" value="{{ certification.institution if certification else '' }}"></div>
+    <div class="field"><label>Year</label>
+      <input name="year" value="{{ certification.year if certification else '' }}" placeholder="e.g. 2024 or 2022 – 2024"></div>
+  </div>
+
+  <div class="field"><label>Notes (rich text, optional)</label>
+    <textarea name="description" id="description" class="ckeditor">{{ certification.description if certification else '' }}</textarea></div>
+
+  <button class="btn btn-gold"><i class="fa-solid fa-floppy-disk"></i> Save Certification</button>
+  <a class="btn-outline btn" style="color:var(--muted);border-color:var(--line)" href="{{ url_for('admin_certifications') }}">Cancel</a>
+</form>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "admin/base.html" %}
+{% block page_title %}{{ 'Edit' if service else 'Add' }} Service{% endblock %}
+{% block head_title %}{{ 'Edit' if service else 'Add' }} Service{% endblock %}
+{% block content %}
+
+<form method="post" class="panel admin-form">
+  <div class="field"><label>Service Title *</label>
+    <input name="title" required value="{{ service.title if service else '' }}"></div>
+
+  <div class="field-row">
+    <div class="field"><label>Icon (Font Awesome class)</label>
+      <input name="icon" value="{{ service.icon if service else 'fa-solid fa-star' }}">
+      <p class="hint">e.g. fa-solid fa-solar-panel — browse fontawesome.com/icons</p></div>
+    <div class="field"><label>Short Summary</label>
+      <input name="summary" value="{{ service.summary if service else '' }}"></div>
+  </div>
+
+  <div class="field"><label>Full Description (rich text)</label>
+    <textarea name="description" id="description" class="ckeditor">{{ service.description if service else '' }}</textarea></div>
+
+  <button class="btn btn-gold"><i class="fa-solid fa-floppy-disk"></i> Save Service</button>
+  <a class="btn-outline btn" style="color:var(--muted);border-color:var(--line)" href="{{ url_for('admin_services') }}">Cancel</a>
+</form>
+{% endblock %}

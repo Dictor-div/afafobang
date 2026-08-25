@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Portfolio | {{ site.site_name }}{% endblock %}
+{% block content %}
+
+<section class="page-head">
+  <div class="container">
+    <p class="kicker">My Work</p>
+    <h1>Portfolio</h1>
+    <nav class="crumbs"><a href="{{ url_for('index') }}">Home</a> / <span>Portfolio</span></nav>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <p class="kicker">Showcase</p>
+      <h2>Selected Projects &amp; Programs</h2>
+    </div>
+    <div class="grid-3">
+      {% for item in items %}
+      <div class="port-card reveal">
+        <div class="port-media">
+          {% if item.image_url %}
+          <img src="{{ item.image_url }}" alt="{{ item.title }}">
+          {% else %}
+          <i class="fa-solid fa-diagram-project"></i>
+          {% endif %}
+        </div>
+        <div class="port-body">
+          <span class="port-tag">{{ item.category }}</span>
+          <h3>{{ item.title }}</h3>
+          <div class="rich">{{ item.description|safe }}</div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

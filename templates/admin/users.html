@@ -1,0 +1,31 @@
+{% extends "admin/base.html" %}
+{% block page_title %}Users{% endblock %}
+{% block head_title %}Manage Users{% endblock %}
+{% block content %}
+
+<div class="panel">
+  <div class="panel-head">
+    <h3>User Accounts ({{ users|length }})</h3>
+    <a class="btn btn-gold btn-sm" href="{{ url_for('admin_user_add') }}"><i class="fa-solid fa-user-plus"></i> Add User</a>
+  </div>
+  <div class="table-wrap">
+    <table class="admin-table">
+      <tr><th>Username</th><th>Email</th><th>Role</th><th>Created</th><th>Actions</th></tr>
+      {% for u in users %}
+      <tr>
+        <td><b>{{ u.username }}</b></td>
+        <td>{{ u.email }}</td>
+        <td>{% if u.is_admin %}<span class="tag gold">Admin</span>{% else %}<span class="tag green">Editor</span>{% endif %}</td>
+        <td>{{ u.created_at.strftime('%d %b %Y') }}</td>
+        <td>
+          <a href="{{ url_for('admin_user_edit', user_id=u.id) }}"><button class="icon-btn"><i class="fa-solid fa-pen"></i></button></a>
+          <form class="inline" method="post" action="{{ url_for('admin_user_delete', user_id=u.id) }}" onsubmit="return confirm('Delete this user?');">
+            <button class="icon-btn danger"><i class="fa-solid fa-trash"></i></button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+</div>
+{% endblock %}
